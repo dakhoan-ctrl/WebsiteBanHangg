@@ -1,0 +1,88 @@
+﻿@model WebsiteBanHang.Models.Product
+
+<style>
+    .binh-ngo-container {
+        background-color: #c62828;
+        color: #ffd700;
+        font-family: Arial, sans-serif;
+        padding: 30px;
+        border: 5px solid #ffd700;
+        border-radius: 15px;
+        max-width: 900px;
+        margin: 20px auto;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    .binh-ngo-header {
+        text-align: center;
+        text-transform: uppercase;
+        border-bottom: 2px dashed #ffd700;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+    }
+
+    .product-details-box {
+        background-color: #fff8dc;
+        color: #b71c1c;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        font-size: 18px;
+    }
+
+    .product-images-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+        .product-images-grid img {
+            border: 4px solid #ffd700;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+        }
+
+    .btn-return {
+        display: inline-block;
+        background-color: #ffd700;
+        color: #c62828;
+        padding: 12px 25px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 16px;
+        text-transform: uppercase;
+        margin-top: 25px;
+    }
+
+        .btn-return:hover {
+            background-color: #ffc107;
+            color: #b71c1c;
+        }
+</style>
+
+<div class="binh-ngo-container">
+    <h2 class="binh-ngo-header">chi tiết sản phẩm năm bính ngọ</h2>
+
+    <div class="product-details-box">
+        <h4>tên sản phẩm: @Model.Name</h4>
+        <h4>giá: @Model.Price</h4>
+        <h4>mô tả: @Model.Description</h4>
+    </div>
+
+    <div class="product-images-grid">
+        <img src="@Model.ImageUrl" alt="Product Image" style="width: 300px; height: auto;" />
+
+        @if (Model.ImageUrls != null)
+        {
+            foreach (var imageUrl in Model.ImageUrls)
+            {
+                <img src="@imageUrl" alt="Product Image" style="width: 300px; height: auto;" />
+            }
+        }
+    </div>
+
+    <div style="text-align: center;">
+        <a asp-action="Index" class="btn-return">quay lại danh sách</a>
+    </div>
+</div>
